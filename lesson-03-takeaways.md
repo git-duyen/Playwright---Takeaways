@@ -57,3 +57,22 @@
         return dienTich;   
     }  
     console.log(tinhDienTich(20,5)); //100
+## Các hàm xử lý mảng (Array methods)
+    const arr = [15, 16, 58, 95]  
+
+- **map**: trả về mảng mới cùng số phần tử, mỗi phần tử được biến đổi; mảng gốc không đổi  
+    arr.map(x => x * 2) // [30, 32, 116, 190]  
+- **filter**: trả về mảng mới gồm tất cả phần tử thoả điều kiện (không có thì ra [])  
+    arr.filter(x => x > 20) // [58, 95]  
+- **find**: trả về phần tử đầu tiên thoả điều kiện rồi dừng; không có thì ra undefined  
+    arr.find(x => x > 20) // 58  
+- **reduce**: gộp các phần tử thành 1 giá trị duy nhất, nên truyền giá trị khởi tạo  
+    arr.reduce((tong, x) => tong + x, 0) // 184  
+- **some**: có ít nhất 1 phần tử thoả điều kiện không → true/false; gặp phần tử thoả là dừng  
+    arr.some(x => x > 90) // true  
+- **every**: tất cả phần tử có thoả điều kiện không → true/false; gặp phần tử không thoả là dừng  
+    arr.every(x => x > 10) // true  
+- **sort**: sắp xếp và làm thay đổi mảng gốc; mặc định so sánh dạng chuỗi nên mảng số dễ bị xếp sai  
+    [10, 9, 1].sort() // [1, 10, 9] (sai)  
+    [10, 9, 1].sort((a, b) => a - b) // [1, 9, 10] (tăng dần)  
+    [10, 9, 1].sort((a, b) => b - a) // [10, 9, 1] (giảm dần)
